@@ -14,8 +14,8 @@ body {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(3px);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
@@ -39,18 +39,19 @@ body {
   align-items: center;
 }
 
-.todo-list {
+.card-container {
   display: flex;
   justify-content: center;
   flex-direction: column;
   align-items: center;
-   color: #2A1B3D;
-  text-shadow: 0 1px 3px rgba(255,255,255,0.2);
 }
 
-.todo-list h2 {
+.card-container h2 {
   font-family: 'Lobster';
   font-size: 2rem;
+  color: #2A1B3D;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.2);
+  line-height: 2px;
 }
 
 .delete {
@@ -73,13 +74,13 @@ body {
   inset: 0;
   border-radius: inherit;
   box-shadow:
-    inset 5px 5px 12px rgba(0, 0, 0, 0.25),      /* inner shadow (bottom-right) */
-    inset -5px -5px 12px rgba(255, 255, 255, 0.35); /* highlight (top-left) */
+    inset 5px 5px 12px rgba(0, 0, 0, 0.25),      
+    inset -5px -5px 12px rgba(255, 255, 255, 0.35); 
   pointer-events: none;
  }
 
-.cards_container {
-  width: 25em;
+.todo-card {
+  width: 23em;
   height: 3.5em;
   background: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(14px);
@@ -95,9 +96,56 @@ body {
   justify-content: space-between;
   align-items: center;
   margin: 10px 0;
-  padding: 0 50px;
+  padding: 0 30px;
   font-family: 'Poppins';
   font-size: 1.2rem;
+  color: #2A1B3D;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.2);
 }
+
+.underline-input {
+  border: none;
+  border-bottom: 2px solid #333;
+  outline: none;          /* removes blue focus ring */
+  padding: 8px 4px;
+  font-size: 16px;
+  background: transparent;
+  margin: 10px;
+  width: 10em;
+}
+
+.underline-input::placeholder {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.underline-input:focus {
+  border-bottom-color: #eff2f5; /* change underline color on focus */
+}
+
+.underline-input {
+  transition: border-bottom-color 0.3s ease;
+}
+
+.add-btn {
+  padding: 10px 10px;
+  border-radius: 20px;
+  border: none;
+  background: none;
+
+  color:  #2A1B3D;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+
+}
+
+
+.add-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+
 
 

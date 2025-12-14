@@ -1,6 +1,9 @@
 import React, {useState} from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faCirclePlus } from '@fortawesome/free-solid-svg-icons';
+import generateShortId from '../utils/generateShortId';
+
 
 function Cards() {
   
@@ -11,16 +14,50 @@ function Cards() {
   { id: 4, list: "Workout", time: "16:00" },
   { id: 5, list: "Call David", time: "19:00" },
   ]);
+
+  const [newList, setNewList] = useState('');
+  const [newTime, setNewTime] = useState('');
+
+  const addTodo = () => {
+    const trimmed = newList.trim();
+    if (!trimmed) return;
+    const newTodo = { id: generateShortId(), list: trimmed, time: newTime };
+    setTodos(prev => [...prev, newTodo]);
+    setNewList('');
+    setNewTime('');
+  }
   
+  const deleteTodo = (id) => {
+    setTodos(prev => prev.filter(t => t.id !== id));
+  }
+
     return (
-    <div className='todo-list'>
+    <div className='card-container'>
         <h2>Todays List</h2>
+
+        <div className='add-todo'>
+          <input
+            className='underline-input'
+            value={newList}
+            placeholder='What to do?'
+            onChange={e => setNewList(e.target.value)}
+          />
+            <input
+            className='underline-input'
+            value={newTime}
+            placeholder='Time (e.g. 09:30)'
+            onChange={e => setNewTime(e.target.value)}
+          />
+          <button className='add-btn' onClick={addTodo}><FontAwesomeIcon icon={faCirclePlus} /></button>
+          </div>
         
         { todos.map ((todo) =>{
-        return <div key={todo.id} className="cards_container">
+        return <div key={todo.id} className="todo-card">
            <p>{ todo.list }</p>
            <p>{ todo.time }</p>
-           <FontAwesomeIcon icon={faTrash} className="delete" />
+           <button className="delete" onClick={() => deleteTodo(todo.id)}>
+            <FontAwesomeIcon icon={faTrash} />
+           </button>
         </div>
       })}
     </div>

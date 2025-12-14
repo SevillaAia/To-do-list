@@ -1,7 +1,7 @@
 import React from 'react'
 import logo from '../assets/doItSvg.png'
 
-function navbar() {
+function Navbar() {
   return (
     <div className='navbar'>
         <img className="logo" src={logo} alt="app-logo" />
@@ -9,4 +9,4 @@ function navbar() {
   )
 }
 
-export default navbar
+export default Navbar
