@@ -1,5 +1,5 @@
 body {
-  background-image: url('./assets/bubbles.png');
+  background-image: url('./assets/purpbackground.png');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -26,12 +26,11 @@ body {
   bottom: 91%;
   left: 43%;
   box-shadow: 0 1px 3px rgba(255,255,255,0.2);
-
 }
 
 .sidebar {
   font-family: 'Lobster';
-  font-size:1.5rem;
+  font-size: 1.6rem;
   color: #2A1B3D;
   text-shadow: 0 1px 3px rgba(255,255,255,0.2);
   display: flex;
@@ -43,15 +42,26 @@ body {
   display: flex;
   justify-content: center;
   flex-direction: column;
+  height: 60vh;
   align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
-.card-container h2 {
+.card-container::-webkit-scrollbar {
+  display: none;          
+}
+
+.input-list {
   font-family: 'Lobster';
-  font-size: 2rem;
+  font-size: 1.3rem;
   color: #2A1B3D;
   text-shadow: 0 1px 3px rgba(255,255,255,0.2);
   line-height: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .delete {
@@ -68,7 +78,7 @@ body {
   overflow: hidden;
  }
 
- .delete::before {
+  .delete::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -77,6 +87,11 @@ body {
     inset 5px 5px 12px rgba(0, 0, 0, 0.25),      
     inset -5px -5px 12px rgba(255, 255, 255, 0.35); 
   pointer-events: none;
+ } 
+
+ .delete:hover {
+    background-color: #2A1B3D;
+    color: aliceblue;
  }
 
 .todo-card {
@@ -95,12 +110,22 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 10px 0;
+  margin: 7px 0;
   padding: 0 30px;
   font-family: 'Poppins';
   font-size: 1.2rem;
   color: #2A1B3D;
   text-shadow: 0 1px 3px rgba(255,255,255,0.2);
+}
+
+.todo-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.todo-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
 .underline-input {
@@ -140,11 +165,12 @@ body {
 
 }
 
-
 .add-btn {
   position: relative;
   overflow: hidden;
 }
+
+
 
 
 

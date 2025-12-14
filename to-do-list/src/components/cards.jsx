@@ -32,8 +32,9 @@ function Cards() {
   }
 
     return (
-    <div className='card-container'>
-        <h2>Todays List</h2>
+      <>
+      <div className='input-list'>
+         <h2>Todays List</h2>
 
         <div className='add-todo'>
           <input
@@ -50,7 +51,8 @@ function Cards() {
           />
           <button className='add-btn' onClick={addTodo}><FontAwesomeIcon icon={faCirclePlus} /></button>
           </div>
-        
+      </div>
+      <div className='card-container'>
         { todos.map ((todo) =>{
         return <div key={todo.id} className="todo-card">
            <p>{ todo.list }</p>
@@ -61,6 +63,7 @@ function Cards() {
         </div>
       })}
     </div>
+      </>
   )
 }
 
