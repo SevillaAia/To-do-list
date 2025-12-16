@@ -1,16 +1,17 @@
 body {
-  background-image: url('./assets/bubbles.png');
+  background-color: #f8f0ff;
+  background-image: url('./assets/bubbles.png'), url('/src/assets/bubbles.png');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  height: 100vh;
+  min-height: 100vh;
 }
-
-.app-body {
+.about-page,
+.app {
   width: 70em;
   height: 90vh;
   display: block;
-  margin: 60px auto;
+  margin: 50px auto;
   background: rgba(255, 255, 255, 0.2);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -23,8 +24,8 @@ body {
   width: 170px;
   position: absolute;
   z-index: 1;
-  bottom: 91%;
-  left: 43%;
+  bottom: 87%;
+  left: 48%;
   box-shadow: 0 1px 3px rgba(255,255,255,0.2);
 }
 
@@ -65,7 +66,7 @@ body {
 }
 
 .delete {
-  padding: 12px 12px;
+  padding: 10px 10px;
   font-size: 16px;
   color: #2A1B3D;
   background: rgba(255, 255, 255, 0.15);
@@ -73,6 +74,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  margin-left: 5px;
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -110,8 +112,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 7px 0;
-  padding: 0 30px;
+  margin: 5px 0;
+  padding: 0 25px;
   font-family: 'Poppins';
   font-size: 1.2rem;
   color: #2A1B3D;
@@ -131,7 +133,7 @@ body {
 .underline-input {
   border: none;
   border-bottom: 2px solid #333;
-  outline: none;          /* removes blue focus ring */
+  outline: none;         
   padding: 8px 4px;
   font-size: 16px;
   background: transparent;
@@ -145,7 +147,7 @@ body {
 }
 
 .underline-input:focus {
-  border-bottom-color: #eff2f5; /* change underline color on focus */
+  border-bottom-color: #eff2f5;
 }
 
 .underline-input {
@@ -162,7 +164,6 @@ body {
   font-size: 20px;
   font-weight: 500;
   cursor: pointer;
-
 }
 
 .add-btn {
@@ -171,7 +172,7 @@ body {
 }
 
 .edit {
-  padding: 12px 12px;
+  padding: 10px 10px;
   font-size: 16px;
   color: #2A1B3D;
   background: rgba(255, 255, 255, 0.15);
@@ -203,6 +204,23 @@ pointer-events: none;
   font-size: 1.3rem;
   word-break: break-word;
   overflow-wrap: break-word;
+}
+
+
+.sidebar a,
+.sidebar a:link,
+.sidebar a:visited,
+.sidebar a:hover,
+.sidebar a:active,
+.sidebar a * {
+  text-decoration: none;
+  text-decoration-line: none;
+  text-decoration-color: transparent;
+  color: #2A1B3D;
+}
+
+.about-page {
+  color: #2A1B3D;
 }
 
 

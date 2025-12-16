@@ -1,16 +1,27 @@
 import React from 'react'
-import Navbar from './components/navbar'
-import Cards from './components/cards'
-import Sidebar from './components/sidebar'
+import Navbar from './components/Navbar'
+import Sidebar from './components/Sidebar'
+import Cards from './components/Cards'
+import AboutUs from './Routes/AboutUs'
+import Footer from './components/Footer'
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 function App() {
   return (
-    <div className='app-body'>
+    <BrowserRouter>
       <Navbar />
+      <div className='app'>
         <Sidebar />
-        <Cards />
-
+        <main className='main-content'>
+          <Routes>
+            <Route path='/' element={<Cards />} />
+            <Route path='/AboutUs' element={<AboutUs />} />
+          </Routes>
+        </main>
+        <Footer />
       </div>
+    </BrowserRouter>
   )
 }
 

@@ -3,17 +3,17 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 import { faCirclePlus } from '@fortawesome/free-solid-svg-icons';
 import { faPenToSquare } from '@fortawesome/free-solid-svg-icons';
-import generateShortId from '../utils/generateShortId';
+import { v4 as uuidv4 } from 'uuid';
 
 
 function Cards() {
   
   const [todos, setTodos] = useState([
-  { id: 1, list: "Buy groceries", time: "09:30" },
+  /* { id: 1, list: "Buy groceries", time: "09:30" },
   { id: 2, list: "Finish homework", time: "11:00" },
   { id: 3, list: "Clean the house", time: "14:00" },
   { id: 4, list: "Workout", time: "16:00" },
-  { id: 5, list: "Call David", time: "19:00" },
+  { id: 5, list: "Call David", time: "19:00" }, */
   ]);
 
   const [newList, setNewList] = useState('');
@@ -22,7 +22,7 @@ function Cards() {
   const addTodo = () => {
     const trimmed = newList.trim();
     if (!trimmed) return;
-    const newTodo = { id: generateShortId(), list: trimmed, time: newTime };
+    const newTodo = { id: uuidv4(), list: trimmed, time: newTime };
     setTodos(prev => [newTodo, ...prev]);
     setNewList('');
     setNewTime('');
