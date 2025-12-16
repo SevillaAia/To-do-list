@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 import { faCirclePlus } from '@fortawesome/free-solid-svg-icons';
+import { faPenToSquare } from '@fortawesome/free-solid-svg-icons';
 import generateShortId from '../utils/generateShortId';
 
 
@@ -22,7 +23,7 @@ function Cards() {
     const trimmed = newList.trim();
     if (!trimmed) return;
     const newTodo = { id: generateShortId(), list: trimmed, time: newTime };
-    setTodos(prev => [...prev, newTodo]);
+    setTodos(prev => [newTodo, ...prev]);
     setNewList('');
     setNewTime('');
   }
@@ -55,11 +56,18 @@ function Cards() {
       <div className='card-container'>
         { todos.map ((todo) =>{
         return <div key={todo.id} className="todo-card">
-           <p>{ todo.list }</p>
-           <p>{ todo.time }</p>
+          <div className='todo-list'>
+              <p>{ todo.list }</p>
+          </div>
+          <div>
+            <p>{ todo.time }</p>
+          </div>
+           <div>
+            <button className="edit"><FontAwesomeIcon icon={faPenToSquare} /></button>
            <button className="delete" onClick={() => deleteTodo(todo.id)}>
-            <FontAwesomeIcon icon={faTrash} />
+            <FontAwesomeIcon icon={faTrashCan} />
            </button>
+           </div>
         </div>
       })}
     </div>
