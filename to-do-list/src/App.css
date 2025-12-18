@@ -40,3 +40,15 @@
 .read-the-docs {
   color: #888;
 }
+
+.logo-footer {
+  height: 1.5em;
+  pointer-events: none;
+  display: flex;
+  gap: 0.5em;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3em;
+  opacity: 0.6;
+  transition: opacity 300ms;
+}
