@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 function Sidebar() {
   return (
     <div className='sidebar'>
-       <Link to="/about-us">
+       <Link to="/AboutUs">
          <h2>About Us</h2>
        </Link>
        <Link to="/">

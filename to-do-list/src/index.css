@@ -1,12 +1,12 @@
 body {
-  background-color: #f8f0ff;
+  /* Use actual asset filenames (bubbles.png or newBubbles.jpg) and keep an absolute fallback */
   background-image: url('./assets/bubbles.png'), url('/src/assets/bubbles.png');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
   min-height: 100vh;
 }
-.about-page,
+
 .app {
   width: 70em;
   height: 90vh;
@@ -216,11 +216,18 @@ pointer-events: none;
   text-decoration: none;
   text-decoration-line: none;
   text-decoration-color: transparent;
-  color: #2A1B3D;
-}
+  color: inherit;}
 
 .about-page {
   color: #2A1B3D;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+.about-page p {
+  width: 50em;
+  display: block;
+  margin: auto;
 }
 
 

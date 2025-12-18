@@ -1,7 +1,7 @@
 import React from 'react'
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
-import Cards from './components/Cards'
+import Cards from './components/cards'
 import AboutUs from './Routes/AboutUs'
 import Footer from './components/Footer'
 
